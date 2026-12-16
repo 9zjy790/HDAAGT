@@ -1,0 +1,80 @@
+model_name: "HDAAGT"
+description: "revise(E1+K22ch) | SinD | 3s-3s | 22ch | ce_l1 0.3 | T=5 | expect解码 | Nnodes64 | lr8e-4 b128 | 64ep | seed42 | cuda:1"
+verbal: true
+
+detection_path: '/home/ky1/sjkx/data/Fisheye-sinD.csv'
+Zoneconf_path: 'configs/ZoneConf.yaml'
+generate_data: true
+Load_Model: false
+Load_Model_Path: 'Pickled/best_trained_model12-04-16-09.pth'
+Train: true
+Test: true
+Test_during_training: false
+
+hidden_size: 128
+num_heads: 4
+Nusers: 64
+Nnodes: 64
+concat: False
+dropout: 0.2
+output_dict_size: 1024
+
+Headers: ['Frame', 'ID', 'BBx', 'BBy','W', 'L' , 'Cls','Tr1', 'Tr2', 'Tr3', 'Tr4', 'Zone', 'Xreal', 'Yreal']
+Columns_to_keep: [2, 3, 11, 7, 8, 9, 10]
+
+trf_embedding_dict_size: [12, 9, 9, 9, 9]
+trf_embedding_dim: [48, 40, 40, 40, 40]
+
+pos_embedding_dict_size: [1024, 1024]
+pos_embedding_dim: [128, 128]
+xy_indx: [0, 1]
+Traffic_indx: [2, 3, 4, 5, 6]
+Linear_indx: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+
+sos: [1008, 1008, 10, 7, 7, 7, 7]
+eos: [1016, 1016, 11, 8, 8, 8, 8]
+NZones: 10
+NTrfL: 4
+
+sl: 30
+future: 30
+sw: 4
+sn: 10
+Centre: [512, 512]
+dwn_smple: 2
+
+noise_multiply: 5
+noise_amp: 3
+noise_ratio: 0.5
+
+learning_rate: !!float 1e-3
+schd_stepzise: 12
+gamma: 0.2
+epochs: 60
+patience_limit: 5
+clip: 0.25
+batch_size: 128
+device: 'cuda:1'
+Temperature: 5.0       
+seed: 42
+
+use_kinematics: true       
+use_road_state: false    
+stop_speed_px: 0.5         
+near_radius_px: 100.0      
+
+loss_type: 'ce_l1'  
+mask_empty_in_loss: true  
+expect_l1_lambda: 1.0      
+expect_l1_scale: 50   
+
+save_loss_threshold: 15.0
+decode_mode: 'expect' 
+
+debug_loss: false
+debug_batches: 3      # 只看前 3 个 batch
+
+wta_start_epoch: 5       # 前 5 轮让双头独立平均学习，5 轮后开启 WTA 和置信度监督
+wta_winner_weight: 1.0    # Winner 头的 Loss 权重
+wta_loser_weight: 0     # Loser 头的 Loss 权重 (防止梯度消失)
+cls_loss_weight: 1.0      # 置信度分类 Loss 的整体权重

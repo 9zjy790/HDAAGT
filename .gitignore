@@ -1,22 +1,15 @@
-brokentraj.csv
-Processed/
-sinD/
-misc/
-Other/
-outputs/
+﻿# 运行产物
+Pickled/*
+!Pickled/.gitkeep
 logs/
-data/
-# Add new files to the .gitignore file on main
-*.pt
 *.pth
-*.pkl
-*.log
-*.json
+*.pt
+__pycache__/
+*.pyc
 
-Notes.md
-data/ModifiedData.csv
-test.py
-test_all.py
+# 大文件 / 论文资源（已移到 docs/）
+*.png
+!docs/*.png
 
-codex_readme/
-.txt
+# 数据集不进仓库
+*.csv
